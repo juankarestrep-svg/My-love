@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestro Amor 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --rose: #d63384;
+  --deep: #8b1a4a;
+  --text: #3b1a2a;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  min-height:100vh;
+  background: radial-gradient(ellipse at 20% 0%, #ffe0ec 0%, #fdf0f5 35%, #fce8f3 65%, #f5e6ff 100%);
+  font-family:'Lora',serif;
+  overflow-x:hidden;
+}
+.bg-heart {
+  position:fixed; pointer-events:none;
+  animation:bgFloat linear infinite; z-index:0; opacity:0;
+}
+@keyframes bgFloat {
+  0%   { transform:translateY(110vh) rotate(0deg);   opacity:0; }
+  8%   { opacity:.4; }
+  92%  { opacity:.15; }
+  100% { transform:translateY(-10vh) rotate(360deg); opacity:0; }
+}
+.page {
+  display:flex; flex-direction:column; align-items:center;
+  padding:44px 32px 52px; position:relative; z-index:1;
+  max-width:1120px; margin:0 auto; gap:44px;
+}
+.top-row {
+  display:flex; align-items:flex-start;
+  gap:44px; width:100%;
+}
+.tree-wrap {
+  flex:0 0 440px;
+  display:flex; flex-direction:column; align-items:center; gap:10px;
+}
+.tree-label {
+  font-family:'Dancing Script',cursive;
+  font-size:1.35rem; color:var(--deep); letter-spacing:.03em;
+}
+#treeCanvas {
+  border-radius:20px;
+  filter:drop-shadow(0 10px 36px rgba(180,20,80,.15));
+  display:block;
+}
+.msg-wrap {
+  flex:1; display:flex; flex-direction:column; gap:16px; padding-top:6px;
+}
+.msg-label {
+  font-family:'Dancing Script',cursive;
+  font-size:1.3rem; color:var(--deep);
+}
+.msg-card {
+  background:rgba(255,255,255,.78);
+  backdrop-filter:blur(10px);
+  border:1.5px solid rgba(214,51,132,.2);
+  border-radius:22px; padding:28px 30px;
+  box-shadow:0 6px 36px rgba(180,20,80,.09);
+  position:relative; overflow:hidden;
+}
+.msg-card::before {
+  content:'❝'; position:absolute;
+  top:10px; left:16px; font-size:3.5rem;
+  color:rgba(214,51,132,.1); font-family:Georgia,serif; line-height:1;
+}
+.msg-text {
+  font-family:'Lora',serif; font-size:1.08rem;
+  font-style:italic; color:var(--text);
+  line-height:1.88; position:relative; z-index:1;
+}
+.msg-text .hl { color:var(--rose); font-weight:500; font-style:normal; }
+.msg-sign {
+  margin-top:18px; text-align:right;
+  font-family:'Dancing Script',cursive;
+  font-size:1.4rem; color:var(--rose);
+}
+.countdown-card {
+  width:100%; background:rgba(255,255,255,.82);
+  backdrop-filter:blur(14px);
+  border:1.5px solid rgba(214,51,132,.18);
+  border-radius:26px; padding:36px 44px 32px;
+  box-shadow:0 10px 44px rgba(180,20,80,.1); text-align:center;
+}
+.countdown-card h2 {
+  font-family:'Dancing Script',cursive;
+  font-size:2rem; color:var(--deep); margin-bottom:28px;
+}
+.units {
+  display:flex; justify-content:center;
+  align-items:center; gap:18px; flex-wrap:wrap; margin-bottom:24px;
+}
+.unit {
+  display:flex; flex-direction:column; align-items:center;
+  background:linear-gradient(145deg,#ffe0ec,#ffc2d4);
+  border-radius:18px; padding:16px 26px; min-width:88px;
+  box-shadow:0 4px 18px rgba(180,20,80,.12),inset 0 1px 0 rgba(255,255,255,.6);
+  border:1px solid rgba(214,51,132,.13);
+}
+.unit-num {
+  font-family:'Dancing Script',cursive;
+  font-size:2.7rem; color:var(--rose); line-height:1;
+}
+.unit-lbl { font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--deep); margin-top:5px; }
+.sep { font-size:1.4rem; color:var(--rose); opacity:.45; align-self:center; }
+.anniv-line { font-size:1.05rem; color:var(--text); line-height:1.9; }
+.anniv-line b { color:var(--rose); font-style:italic; font-weight:500; }
+@media(max-width:780px){
+  .top-row{ flex-direction:column; align-items:center; gap:28px; }
+  .tree-wrap{ flex:unset; width:100%; }
+  #treeCanvas{ width:100%; height:auto; }
+  .countdown-card{ padding:26px 20px; }
+  .units{ gap:10px; }
+  .unit{ min-width:68px; padding:12px 14px; }
+  .unit-num{ font-size:2rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="top-row">
+
+    <div class="tree-wrap">
+      <span class="tree-label">🌸 Nuestro árbol del amor 🌸</span>
+      <canvas id="treeCanvas" width="440" height="500"></canvas>
+    </div>
+
+    <div class="msg-wrap">
+      <span class="msg-label">💌 Para ti, con todo mi amor</span>
+      <div class="msg-card">
+        <p class="msg-text">
+          Amor, olas... quiero que sepas que <span class="hl">te amo</span>.
+          Ya casi cumplimos un año y todo por lo que hemos pasado ha sido muy lindo.
+          Has sido una persona <span class="hl">muy valiosa</span> en estos años que hemos estado juntos.
+          Te agradezco lo linda que has sido conmigo —
+          eres una gran persona, <span class="hl">muy inteligente y amable</span>.
+          <br><br>
+          Tú puedes con todo, aunque sientas que no es así.
+          <br><br>
+          <span class="hl">Te amo mucho, mi vida.</span>
+        </p>
+        <p class="msg-sign">Bechos 💋</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="countdown-card">
+    <h2>Nuestra historia en el tiempo 💕</h2>
+    <div class="units">
+      <div class="unit"><span class="unit-num" id="u-m">—</span><span class="unit-lbl">Meses</span></div>
+      <span class="sep">♥</span>
+      <div class="unit"><span class="unit-num" id="u-d">—</span><span class="unit-lbl">Días</span></div>
+      <span class="sep">♥</span>
+      <div class="unit"><span class="unit-num" id="u-h">—</span><span class="unit-lbl">Horas</span></div>
+      <span class="sep">♥</span>
+      <div class="unit"><span class="unit-num" id="u-min">—</span><span class="unit-lbl">Minutos</span></div>
+    </div>
+    <p class="anniv-line" id="anniv-txt">Calculando…</p>
+  </div>
+</div>
+
+<script>
+/* ── BG HEARTS ── */
+['💗','💕','♥','💖','🌸','💓'].forEach((s,i)=>{
+  for(let j=0;j<4;j++){
+    const el=document.createElement('div');
+    el.className='bg-heart'; el.textContent=s;
+    el.style.cssText=`left:${Math.random()*100}vw;font-size:${9+Math.random()*13}px;animation-duration:${11+Math.random()*15}s;animation-delay:${Math.random()*20}s`;
+    document.body.appendChild(el);
+  }
+});
+
+/* ══════════════════════════════════════════
+   CANVAS TREE — fractal branches + BIG hearts
+   ══════════════════════════════════════════ */
+const canvas = document.getElementById('treeCanvas');
+const ctx    = canvas.getContext('2d');
+const W = canvas.width, H = canvas.height;
+
+const HEART_COLORS = [
+  '#e91e63','#f06292','#c2185b','#ff4081',
+  '#f48fb1','#d81b60','#ff80ab','#ad1457',
+  '#ec407a','#f8bbd0','#e53935','#ff5252'
+];
+
+/* Draw a filled heart centered at (cx,cy), half-width = r */
+function drawHeart(cx, cy, r, color, alpha=1){
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle   = color;
+  ctx.beginPath();
+  // standard parametric heart scaled by r
+  ctx.moveTo(cx, cy + r*0.25);
+  ctx.bezierCurveTo(
+    cx,           cy - r*0.1,
+    cx - r*1.0,   cy - r*0.9,
+    cx - r*1.0,   cy - r*0.4
+  );
+  ctx.bezierCurveTo(
+    cx - r*1.0,   cy + r*0.35,
+    cx,           cy + r*0.7,
+    cx,           cy + r*1.1
+  );
+  ctx.bezierCurveTo(
+    cx,           cy + r*0.7,
+    cx + r*1.0,   cy + r*0.35,
+    cx + r*1.0,   cy - r*0.4
+  );
+  ctx.bezierCurveTo(
+    cx + r*1.0,   cy - r*0.9,
+    cx,           cy - r*0.1,
+    cx,           cy + r*0.25
+  );
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+/* Collect leaf positions via recursive fractal */
+const leaves = [];   // {x,y,r,color,alpha,targetAlpha,delay}
+const branches = []; // {x1,y1,x2,y2,w}
+
+function fractal(x1, y1, angle, len, depth){
+  if(len < 4) return;
+
+  const rad = angle * Math.PI / 180;
+  const x2  = x1 + Math.cos(rad) * len;
+  const y2  = y1 - Math.sin(rad) * len;
+
+  branches.push({x1,y1,x2,y2, w: depth*1.6});
+
+  if(depth <= 2){
+    // Dense leaf zone — scatter several hearts around tip
+    const count = depth === 1 ? 5 : 3;
+    for(let i=0;i<count;i++){
+      const jx = x2 + (Math.random()-0.5)*22;
+      const jy = y2 + (Math.random()-0.5)*22;
+      const r  = 7 + Math.random()*7;
+      leaves.push({
+        x: jx, y: jy, r,
+        color: HEART_COLORS[Math.floor(Math.random()*HEART_COLORS.length)],
+        alpha: 0,
+        targetAlpha: 0.82 + Math.random()*0.18,
+        delay: 200 + Math.random()*1400,
+        phase: Math.random()*Math.PI*2
+      });
+    }
+    return;
+  }
+
+  // Spread: 3-4 child branches each level
+  const spread   = 28 + Math.random()*8;
+  const lenRatio = 0.68 + Math.random()*0.06;
+  fractal(x2, y2, angle - spread,              len*lenRatio,       depth-1);
+  fractal(x2, y2, angle + spread,              len*lenRatio,       depth-1);
+  fractal(x2, y2, angle - spread*0.4,          len*(lenRatio-0.06),depth-1);
+  if(depth > 4)
+    fractal(x2, y2, angle + spread*0.4,        len*(lenRatio-0.08),depth-1);
+}
+
+/* Build the tree */
+fractal(W/2, H-10, 90, 95, 9);
+
+/* Draw static branches once */
+function drawBranches(){
+  branches.forEach(b=>{
+    ctx.beginPath();
+    ctx.moveTo(b.x1,b.y1);
+    ctx.lineTo(b.x2,b.y2);
+    ctx.strokeStyle = b.w > 8 ? '#5d4037' : (b.w > 5 ? '#795548' : '#a1887f');
+    ctx.lineWidth   = b.w;
+    ctx.lineCap     = 'round';
+    ctx.stroke();
+  });
+}
+
+/* Animate leaves appearing, then pulse */
+let startT = null;
+function animateIn(ts){
+  if(!startT) startT=ts;
+  const elapsed = ts - startT;
+  ctx.clearRect(0,0,W,H);
+  drawBranches();
+  let done = true;
+  leaves.forEach(l=>{
+    if(elapsed > l.delay) l.alpha = Math.min(l.targetAlpha, l.alpha+0.03);
+    if(l.alpha < l.targetAlpha) done=false;
+    if(l.alpha > 0) drawHeart(l.x, l.y, l.r, l.color, l.alpha);
+  });
+  if(!done) requestAnimationFrame(animateIn);
+  else      requestAnimationFrame(pulseLoop);
+}
+requestAnimationFrame(animateIn);
+
+let pt = 0;
+function pulseLoop(){
+  ctx.clearRect(0,0,W,H);
+  drawBranches();
+  pt += 0.02;
+  leaves.forEach(l=>{
+    const s = 1 + 0.08*Math.sin(pt + l.phase);
+    drawHeart(l.x, l.y, l.r*s, l.color, l.alpha);
+  });
+  requestAnimationFrame(pulseLoop);
+}
+
+/* ── COUNTDOWN ── */
+const START = new Date('2025-06-15T00:00:00');
+const ANNIV = new Date('2026-06-15T00:00:00');
+function pad(n){ return String(Math.floor(n)).padStart(2,'0'); }
+function tick(){
+  const now = new Date();
+  let m = (now.getFullYear()-START.getFullYear())*12+(now.getMonth()-START.getMonth());
+  if(now.getDate()<START.getDate()) m--;
+  m = Math.max(0,m);
+  const after = new Date(START); after.setMonth(after.getMonth()+m);
+  const d   = Math.max(0,Math.floor((now-after)/86400000));
+  const h   = now.getHours();
+  const min = now.getMinutes();
+  document.getElementById('u-m').textContent   = m;
+  document.getElementById('u-d').textContent   = d;
+  document.getElementById('u-h').textContent   = pad(h)+'h';
+  document.getElementById('u-min').textContent = pad(min)+'m';
+  const left = ANNIV - now;
+  const txt  = document.getElementById('anniv-txt');
+  if(left>0){
+    const dL=Math.floor(left/86400000);
+    const hL=Math.floor((left%86400000)/3600000);
+    const mL=Math.floor((left%3600000)/60000);
+    txt.innerHTML=`Llevamos <b>${m} ${m===1?'mes':'meses'}</b> y <b>${d} ${d===1?'día':'días'}</b> juntos 💕<br>Para nuestro primer año faltan <b>${dL} días</b>, <b>${hL} horas</b> y <b>${mL} minutos</b> 🌹`;
+  } else {
+    txt.innerHTML=`¡Hoy cumplimos <b>un año</b> juntos! 🎉💖 ¡Feliz aniversario, amor mío!`;
+  }
+}
+tick();
+setInterval(tick,30000);
+</script>
+</body>
+</html>
